@@ -27,9 +27,9 @@ SCHEMA_VERSION = 1
 DEFAULT_TASK = "Template-Robotarm-Magnetic-Stomach-Lab-v0"
 ATOMIC_TASK = "Template-Robotarm-Magnetic-Atomic-Table-Lab-v0"
 STOMACH_ROOT = "/World/envs/env_0/Stomach"
-DEFAULT_OUTPUT_ROOT = Path(
-    "/mnt/isaac-linux/robotarm_magnetic_lab/logs/p0_coverage_preflight"
-)
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", PROJECT_ROOT / "logs"))
+DEFAULT_OUTPUT_ROOT = LOG_ROOT / "p0_coverage_preflight"
 
 
 def empty_report() -> dict[str, Any]:

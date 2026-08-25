@@ -12,13 +12,16 @@ import argparse
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
 
-LOG_PATH = Path("/mnt/isaac-linux/robotarm_magnetic_lab/logs/magnetic_tilt_test.jsonl")
-IMAGE_DIR = Path("/mnt/isaac-linux/robotarm_magnetic_lab/logs/magnetic_tilt_images")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", PROJECT_ROOT / "logs"))
+LOG_PATH = LOG_ROOT / "magnetic_tilt_test.jsonl"
+IMAGE_DIR = LOG_ROOT / "magnetic_tilt_images"
 BALL_ACTION_INDICES = (6, 7, 8)
 MAIN_MAGNET_BODY = "magl"
 CAPSULE_RADIUS_M = 0.0065

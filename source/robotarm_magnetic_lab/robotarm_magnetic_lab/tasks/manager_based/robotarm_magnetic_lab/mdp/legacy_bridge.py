@@ -20,9 +20,9 @@ import torch
 import yaml
 from isaaclab.managers import ManagerTermBase
 
+from robotarm_magnetic_lab.paths import LEGACY_EXTENSION_ROOT, LOG_ROOT
 
-LEGACY_EXTENSION_ROOT = Path("/mnt/isaac-linux/isaacsim/extsUser/robotarm.magnetic_sim")
-LAB_RUNTIME_LOG = Path("/mnt/isaac-linux/robotarm_magnetic_lab/logs/runtime.txt")
+LAB_RUNTIME_LOG = LOG_ROOT / "runtime.txt"
 
 
 def _load_source_module(name: str, relative_path: str) -> ModuleType:

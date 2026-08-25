@@ -8,6 +8,8 @@ from isaaclab.assets import AssetBaseCfg, RigidObjectCfg
 from isaaclab.sensors import ContactSensorCfg
 from isaaclab.utils.configclass import configclass
 
+from robotarm_magnetic_lab.paths import ASSET_ROOT
+
 from .robotarm_magnetic_lab_env_cfg import (
     CAPSULE_START_POS,
     RobotarmMagneticLabEnvCfg,
@@ -15,10 +17,7 @@ from .robotarm_magnetic_lab_env_cfg import (
 )
 
 
-TABLE_SCENE_USD_PATH = (
-    "/mnt/isaac-linux/robotarm_magnetic_lab/assets/"
-    "robotarm_magnetic_table_training.usda"
-)
+TABLE_SCENE_USD_PATH = str(ASSET_ROOT / "robotarm_magnetic_table_training.usda")
 TABLE_CAPSULE_SIDE_ROT_XYZW = (
     0.0,
     0.7071067811865476,

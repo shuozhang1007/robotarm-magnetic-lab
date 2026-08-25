@@ -17,7 +17,7 @@ import subprocess
 import sys
 
 
-PROJECT = Path("/mnt/isaac-linux/robotarm_magnetic_lab")
+PROJECT = Path(__file__).resolve().parents[3]
 RUNNER = PROJECT / "run_isaaclab.sh"
 CONTACT_TESTS = PROJECT / "scripts" / "contact_physics"
 BASE_SCENE = PROJECT / "assets" / "robotarm_magnetic_stomach_training.usda"

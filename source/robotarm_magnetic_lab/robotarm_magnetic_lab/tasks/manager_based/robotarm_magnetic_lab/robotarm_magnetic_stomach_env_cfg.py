@@ -8,6 +8,8 @@ from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.sensors import ContactSensorCfg
 from isaaclab.utils.configclass import configclass
 
+from robotarm_magnetic_lab.paths import ASSET_ROOT
+
 from .robotarm_magnetic_lab_env_cfg import (
     RobotarmMagneticLabEnvCfg,
     RobotarmMagneticLabSceneCfg,
@@ -16,17 +18,11 @@ from .robotarm_magnetic_lab_env_cfg import (
 
 STOMACH_SCENE_USD_PATH = os.environ.get(
     "ROBOTARM_STOMACH_SCENE_USD",
-    (
-        "/mnt/isaac-linux/robotarm_magnetic_lab/assets/"
-        "robotarm_magnetic_stomach_training.usda"
-    ),
+    str(ASSET_ROOT / "robotarm_magnetic_stomach_training.usda"),
 )
 STOMACH_ASSET_USD_PATH = os.environ.get(
     "ROBOTARM_STOMACH_ASSET_USD",
-    (
-        "/mnt/isaac-linux/robotarm_magnetic_lab/assets/stomach/"
-        "stomach_environment_lab.usda"
-    ),
+    str(ASSET_ROOT / "stomach" / "stomach_environment_lab.usda"),
 )
 STOMACH_CAMERA_UPDATE_PERIOD_S = 1.0
 

@@ -10,13 +10,16 @@ from __future__ import annotations
 import argparse
 from datetime import datetime
 import json
+import os
 from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
 
 JOINT_NAMES = ("j1", "j2", "j3", "j4", "j5", "j6", "ballxj", "ballyj", "ballzj")
-LOG_PATH = Path("/mnt/isaac-linux/robotarm_magnetic_lab/logs/interface_validation.jsonl")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", PROJECT_ROOT / "logs"))
+LOG_PATH = LOG_ROOT / "interface_validation.jsonl"
 
 parser = argparse.ArgumentParser(description="Validate all nine robot/ball action channels.")
 parser.add_argument("--task", type=str, default="Template-Robotarm-Magnetic-Lab-v0")

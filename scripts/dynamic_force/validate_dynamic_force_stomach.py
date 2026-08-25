@@ -16,12 +16,11 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_ROOT = ROOT / "source" / "robotarm_magnetic_lab"
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", ROOT / "logs"))
 sys.path.insert(0, str(PACKAGE_ROOT))
 
 TASK_ID = "Template-Robotarm-Magnetic-Dynamic-Force-Stomach-Teleop-Lab-v0"
-DEFAULT_OUTPUT = Path(
-    "/mnt/isaac-linux/robotarm_magnetic_lab/logs/dynamic_force_validation"
-)
+DEFAULT_OUTPUT = LOG_ROOT / "dynamic_force_validation"
 DIRECTIONS = {
     "+x": (1.0, 0.0, 0.0),
     "-x": (-1.0, 0.0, 0.0),

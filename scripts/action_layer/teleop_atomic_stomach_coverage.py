@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_ROOT = ROOT / "source" / "robotarm_magnetic_lab"
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", ROOT / "logs"))
 sys.path.insert(0, str(PACKAGE_ROOT))
 
 # Isaac Lab 3.0's current AppLauncher reserves but does not expose --headless.
@@ -38,7 +39,7 @@ parser.add_argument("--seed", type=int, default=42)
 parser.add_argument(
     "--output_directory",
     type=Path,
-    default=Path("/mnt/isaac-linux/robotarm_magnetic_lab/logs/p0_coverage_teleop"),
+    default=LOG_ROOT / "p0_coverage_teleop",
 )
 parser.add_argument(
     "--scripted_actions",

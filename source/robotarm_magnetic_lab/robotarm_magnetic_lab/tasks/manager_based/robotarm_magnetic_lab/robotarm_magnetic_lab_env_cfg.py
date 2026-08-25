@@ -23,10 +23,12 @@ from isaaclab.scene import InteractiveSceneCfg
 from isaaclab.sensors import CameraCfg
 from isaaclab.utils.configclass import configclass
 
+from robotarm_magnetic_lab.paths import ASSET_ROOT
+
 from . import mdp
 
 
-SCENE_USD_PATH = "/mnt/isaac-linux/robotarm_magnetic_lab/assets/robotarm_magnetic_training.usda"
+SCENE_USD_PATH = str(ASSET_ROOT / "robotarm_magnetic_training.usda")
 ROBOT_ROOT_POS = (0.7483759734984385, 0.47921891913436365, 0.0)
 # Directly below the settled magl center at the validated arm target.
 CAPSULE_START_POS = (1.0608155, 0.1145374, 0.0065)

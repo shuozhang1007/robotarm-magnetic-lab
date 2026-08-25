@@ -6,14 +6,16 @@ import argparse
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 
 from isaaclab.app import AppLauncher
 
 
-PROJECT_ROOT = Path("/mnt/isaac-linux/robotarm_magnetic_lab")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_INTERFACE = PROJECT_ROOT / "configs/interfaces/robotarm_magnetic_v2.json"
-DEFAULT_DATASET = PROJECT_ROOT / "datasets/robotarm_magnetic_v2_bringup"
+DATASET_ROOT = Path(os.environ.get("ROBOTARM_DATASET_ROOT", PROJECT_ROOT / "datasets"))
+DEFAULT_DATASET = DATASET_ROOT / "robotarm_magnetic_v2_bringup"
 
 parser = argparse.ArgumentParser(description="Collect model fine-tuning episodes.")
 parser.add_argument("--task", default="Template-Robotarm-Magnetic-Stomach-Lab-v0")

@@ -10,6 +10,7 @@ from collections.abc import Callable
 from datetime import datetime
 import json
 import math
+import os
 from pathlib import Path
 import sys
 import time
@@ -19,9 +20,10 @@ import numpy as np
 from isaaclab.app import AppLauncher
 
 
-PROJECT_DIR = Path("/mnt/isaac-linux/robotarm_magnetic_lab")
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", PROJECT_DIR / "logs"))
 DEFAULT_TASK = "Template-Robotarm-Magnetic-Table-Lab-v0"
-RESULT_ROOT = PROJECT_DIR / "logs" / "table_motion"
+RESULT_ROOT = LOG_ROOT / "table_motion"
 BALL_ACTION_INDICES = (6, 7, 8)
 ARM_ACTION_INDICES = (0, 1, 2, 3, 4, 5)
 CAPSULE_POS_XY = (1.0608155, 0.1145374)

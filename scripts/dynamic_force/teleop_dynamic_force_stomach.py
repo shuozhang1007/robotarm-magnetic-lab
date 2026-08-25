@@ -16,6 +16,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[2]
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", ROOT / "logs"))
 sys.path.insert(0, str(ROOT / "source" / "robotarm_magnetic_lab"))
 
 HEADLESS = "--headless" in sys.argv
@@ -27,9 +28,7 @@ from isaaclab.app import AppLauncher  # noqa: E402
 
 
 TASK_ID = "Template-Robotarm-Magnetic-Dynamic-Force-Stomach-Teleop-Lab-v0"
-DEFAULT_OUTPUT = Path(
-    "/mnt/isaac-linux/robotarm_magnetic_lab/logs/dynamic_force_teleop"
-)
+DEFAULT_OUTPUT = LOG_ROOT / "dynamic_force_teleop"
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--task", default=TASK_ID)

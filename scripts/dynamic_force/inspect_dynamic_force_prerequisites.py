@@ -23,6 +23,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 PACKAGE_ROOT = ROOT / "source" / "robotarm_magnetic_lab"
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", ROOT / "logs"))
 sys.path.insert(0, str(PACKAGE_ROOT))
 
 CAPSULE_PRIM_PATH = "/World/envs/env_0/Scene/MagneticDemo/target_magnet"
@@ -31,9 +32,7 @@ STOMACH_COLLISION_PRIM_PATH = (
     "Physics_Collision_Mesh/Stomach"
 )
 SCHEMA_VERSION = "dynamic_force_preflight_v1"
-DEFAULT_OUTPUT = Path(
-    "/mnt/isaac-linux/robotarm_magnetic_lab/logs/dynamic_force_preflight"
-)
+DEFAULT_OUTPUT = LOG_ROOT / "dynamic_force_preflight"
 
 
 TASK_ID = "Template-Robotarm-Magnetic-Dynamic-Force-Stomach-Teleop-Lab-v0"

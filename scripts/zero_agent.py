@@ -6,9 +6,13 @@
 """Script to run an environment with zero action agent."""
 
 import argparse
+import os
 from pathlib import Path
 
 from isaaclab.app import AppLauncher
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", PROJECT_ROOT / "logs"))
 
 # add argparse arguments
 parser = argparse.ArgumentParser(description="Zero agent for Isaac Lab environments.")
@@ -131,7 +135,7 @@ def print_scene_diagnostics(env, label: str, observations=None) -> None:
     )
     from isaaclab.sensors import save_images_to_file
 
-    image_dir = Path("/mnt/isaac-linux/robotarm_magnetic_lab/logs/camera")
+    image_dir = LOG_ROOT / "camera"
     image_dir.mkdir(parents=True, exist_ok=True)
     save_images_to_file(
         rgb[..., :3].float().clamp(0.0, 1.0),

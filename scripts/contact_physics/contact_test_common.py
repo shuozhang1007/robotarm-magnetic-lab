@@ -20,12 +20,13 @@ from typing import Any
 from isaaclab.app import AppLauncher
 
 
-PROJECT_DIR = Path("/mnt/isaac-linux/robotarm_magnetic_lab")
+PROJECT_DIR = Path(__file__).resolve().parents[2]
 DEFAULT_TASK = "Template-Robotarm-Magnetic-Stomach-Lab-v0"
+LOG_ROOT = Path(os.environ.get("ROBOTARM_LOG_ROOT", PROJECT_DIR / "logs"))
 RESULT_ROOT = Path(
     os.environ.get(
         "ROBOTARM_CONTACT_RESULT_ROOT",
-        str(PROJECT_DIR / "logs" / "contact_physics"),
+        str(LOG_ROOT / "contact_physics"),
     )
 )
 CONTACT_THRESHOLD_N = 1.0e-4

@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 import torch
 
+from robotarm_magnetic_lab.paths import ROBOT_URDF_PATH, ROBOT_XRDF_PATH
+
 from isaaclab.managers.action_manager import ActionTerm
 from isaaclab.managers.manager_term_cfg import ActionTermCfg
 from isaaclab.utils.configclass import configclass
@@ -291,10 +293,8 @@ class AtomicMagnetActionCfg(ActionTermCfg):
     arm_joint_names: tuple[str, ...] = ("j1", "j2", "j3", "j4", "j5", "j6")
     ball_joint_names: tuple[str, ...] = ("ballxj", "ballyj", "ballzj")
     magnet_body_name: str = "magl"
-    urdf_path: str = "/home/multirobo/Desktop/robotarm/urdf/robotarm.urdf"
-    xrdf_path: str = (
-        "/mnt/isaac-linux/isaacsim/extsUser/robotarm.magnetic_sim/data/planning/robot.xrdf"
-    )
+    urdf_path: str = str(ROBOT_URDF_PATH)
+    xrdf_path: str = str(ROBOT_XRDF_PATH)
     ignored_collision_frames: tuple[str, ...] = ()
     robot_base_body_name: str = "base_link"
     environment_collision_mesh_prim_path: str | None = None
