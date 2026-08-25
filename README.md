@@ -10,26 +10,25 @@ three-axis magnetic ball assembly, and the external capsule magnet.
 - Concise per-conversation execution log:
   [`docs/PROJECT_RUN_LOG.md`](docs/PROJECT_RUN_LOG.md)
 
-## Current bring-up status
+## Current controller baseline
 
-- Task ID: `Template-Robotarm-Magnetic-Lab-v0`
-- Workflow: Manager-Based, single agent
+- Publication commit: `335c5f563da51c50656729db86a7872809c58ada`
+- Task ID: `Template-Robotarm-Magnetic-Parameterized-Force-Table-Lab-v0`
+- Workflow: Manager-Based, single environment
 - Physics: 240 Hz
-- Low-level control: 20 Hz (`decimation=12`); VLA inference: nominal 1 Hz
-- Action: 9 absolute normalized offsets about the reset pose in this exact order:
-  `j1..j6, ballxj, ballyj, ballzj`
-- State observation: 31 values: nine relative joint positions, nine joint
-  velocities, 12 magnetic wrench values, and one ASM clearance value
-- Vision observation: capsule-mounted `1280x720` circular RGB and aligned
-  metric depth; inactive pixels outside the optical circle are zero
+- Actor/control boundary: 10 Hz (`decimation=24`)
+- Action: `[mode_id, alpha]`; six modes are HOLD, MOVE±, VIEW± and UP
+- MOVE range: 0.70--1.20 mg; VIEW: 0.30--0.90 mg; UP: 0.70--1.00 mg
+- Actor observation: capsule-mounted `1280x720` circular RGB only
 - Capsule camera: provisional DS01/CX93510-series model, 120-degree horizontal
   circular FOV, 1 Hz policy acquisition plus a separate 30 Hz engineering
   preview, local `+Z` optical direction, equidistant
   wide-angle remap, soft optical border and nominal edge lens shading
 - Illumination: four 5600 K close-range LEDs mounted around the camera axis
-- Reset: directly restores the validated initialization pose; it does not
-  replay the old Script Editor trajectory
-- Asset source: `/home/multirobo/Desktop/sim of FF/Stage.usd`
+- Asset source and integrity: see
+  [`configs/external_assets_manifest.json`](configs/external_assets_manifest.json)
+- Workspace layout and path overrides: see
+  [`docs/WORKSPACE_LAYOUT.md`](docs/WORKSPACE_LAYOUT.md)
 
 The training asset
 [`assets/robotarm_magnetic_training.usda`](assets/robotarm_magnetic_training.usda)
@@ -44,7 +43,7 @@ variables before calling Isaac Lab, so the simulator cannot accidentally mix a
 Conda interpreter with Isaac Sim's Python 3.12 standard library.
 
 ```bash
-cd /mnt/isaac-linux/robotarm_magnetic_lab
+cd <robotarm_magnetic_lab>
 ./run_isaaclab.sh -p -m pip install -e \
   source/robotarm_magnetic_lab
 ```
@@ -58,23 +57,20 @@ List the registered task:
   scripts/list_envs.py --keyword Robotarm-Magnetic
 ```
 
-Run the finite 100-step headless smoke test:
+Run the deterministic 10 Hz interface smoke test:
 
 ```bash
-./run_isaaclab.sh -p \
-  scripts/zero_agent.py \
-  --task Template-Robotarm-Magnetic-Lab-v0 \
-  --num_envs 1
+./run_isaaclab.sh -p scripts/parameterized_force/teleop_table_10hz.py \
+  --headless --device cpu --no-realtime \
+  --scripted_actions HOLD:0.0:1,MOVE_POS:0.5:1,VIEW_POS:0.5:1,UP:0.5:1,HOLD:0.0:1 \
+  --max_cycles 5
 ```
 
 Run interactively with the Kit viewport:
 
 ```bash
-./run_isaaclab.sh -p \
-  scripts/zero_agent.py \
-  --task Template-Robotarm-Magnetic-Lab-v0 \
-  --num_envs 1 \
-  --viz kit
+./run_isaaclab.sh -p scripts/parameterized_force/teleop_table_10hz.py \
+  --viz kit --render_fps 120
 ```
 
 Close the Kit window to stop the visual run. The headless version terminates

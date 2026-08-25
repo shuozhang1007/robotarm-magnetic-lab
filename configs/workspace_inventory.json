@@ -1,0 +1,37 @@
+{
+  "schema": "robotarm_workspace_inventory_v1",
+  "current_controller": {
+    "path": "scripts/parameterized_force",
+    "physics_hz": 240,
+    "control_hz": 10,
+    "source_commit": "335c5f563da51c50656729db86a7872809c58ada"
+  },
+  "active_test_groups": [
+    "tests/parameterized_force",
+    "tests/runtime",
+    "tests/dynamic_force_macro"
+  ],
+  "historical_regression_groups": [
+    "scripts/action_layer",
+    "scripts/contact_physics",
+    "scripts/dynamic_force",
+    "scripts/dynamic_force_macro",
+    "scripts/ideal_surface",
+    "scripts/stomach_motion",
+    "scripts/table_motion",
+    "tests/action_layer",
+    "tests/coverage",
+    "tests/dynamic_force",
+    "tests/ideal_surface"
+  ],
+  "protected_external_components": [
+    "assets/robotarm_magnetic_training.usda source scene dependency",
+    "extsUser/robotarm.magnetic_sim magnetic/XRDF source",
+    "extsUser/robotarm.magnetic_sim/vendor"
+  ],
+  "generated_and_safe_to_clean": [
+    "__pycache__",
+    "*.pyc",
+    ".pytest_cache"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "robotarm_external_assets_manifest_v1",
+  "scene": {
+    "configuration_variable": "ROBOTARM_ASSET_ROOT",
+    "compatibility_layer": "assets/robotarm_magnetic_training.usda",
+    "source_stage_observed_path": "/home/multirobo/Desktop/sim of FF/Stage.usd",
+    "source_stage_size_bytes": 166278,
+    "source_stage_sha256": "0d5afec84d42989a7910899b4ef78369c454e34185c89052ab25b33fac4a6671",
+    "transitive_usd_layer_count": 19,
+    "status": "external_dependency_protected_pending_packaging"
+  },
+  "stomach": {
+    "local_source_name": "assets/stomach/stomach_capsule_test_v1_source.usd",
+    "local_texture_name": "assets/stomach/textures/NEW STOMACH.tga",
+    "tracked_wrapper": "assets/stomach/stomach_environment_lab.usda",
+    "status": "local_large_assets_git_ignored"
+  }
+}

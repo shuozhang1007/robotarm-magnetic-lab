@@ -14,7 +14,7 @@
 ## 启动
 
 ```bash
-cd /tmp/robotarm-task008-retry
+cd <robotarm_magnetic_lab>
 
 ./run_isaaclab.sh -p scripts/parameterized_force/teleop_table_10hz.py \
   --viz kit \
