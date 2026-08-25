@@ -866,3 +866,12 @@
   解耦、缓存和临时worktree，没有移动或重命名项目根目录，以保持既有资产和启动入口兼容。
 - 当前分支为`chore/workspace-cleanup`；`/tmp/robotarm-task008-retry`仅作为受保护的历史脏
   worktree保留，不是正式运行目录。
+
+## 2026-08-25 — 正式目录与胃部可视化复核
+
+- 再次确认正式根目录为`/mnt/isaac-linux/robotarm_magnetic_lab`，当前分支
+  `chore/workspace-cleanup`、HEAD `74f602646dd1`，tracked工作区在测试前干净。
+- 从正式目录运行TASK-008胃部动态力入口的单次`MOVE_POS`主机GPU冒烟通过：动作完整执行
+  1.0 s，覆盖率由5.271%增至10.934%，结果保存于`/tmp/workspace-cleanup-stomach-smoke/`。
+- 当前TASK-009 10 Hz参数化控制器仍只有平面任务；胃部人工移动检查使用保留的TASK-008
+  胃部宏动作入口，自动组合运动检查使用`stomach_motion/test_04_composite_motion.py`。
