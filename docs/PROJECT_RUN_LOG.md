@@ -848,3 +848,14 @@
   K/H、I/Y，Space与W分别保持HOLD和UP；覆盖、碰撞、复位点、照明及相机均未改。
 - Python编译通过，动态力与覆盖专项回归71/71通过；当前执行会话无法连接NVIDIA驱动，
   未运行RTX胃部十四档可视冒烟，需由本地图形会话完成最终人工观察。
+
+## 2026-08-25 — 工作区整理与路径解耦
+
+- 以TASK-009发布提交`335c5f5`建立`chore/workspace-cleanup`；先将脏TASK-008 worktree的
+  tracked patch和untracked文件完整备份，原worktree未修改，随后移除干净TASK-009临时
+  worktree和陈旧记录。
+- 新增集中路径模块、本机`paths.env`覆盖、资产依赖清单、脚本/测试索引及只读审计工具；
+  活动源码不再固定依赖个人主目录或`/mnt`检出位置，USD/USDA及历史结果均未改动。
+- 仅清除项目与旧磁场扩展的Python/pytest生成缓存，释放约31 MB；vendor、Kit、extscache、
+  历史脚本和日志保留。Python编译、固定路径审计、212项测试及主机5周期10 Hz RTX/PhysX
+  冒烟通过，完整证据见`docs/WORKSPACE_CLEANUP_REPORT.md`。
