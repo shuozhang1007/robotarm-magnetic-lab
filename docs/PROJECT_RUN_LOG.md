@@ -859,3 +859,10 @@
 - 仅清除项目与旧磁场扩展的Python/pytest生成缓存，释放约31 MB；vendor、Kit、extscache、
   历史脚本和日志保留。Python编译、固定路径审计、212项测试及主机5周期10 Hz RTX/PhysX
   冒烟通过，完整证据见`docs/WORKSPACE_CLEANUP_REPORT.md`。
+
+## 2026-08-25 — 整理后本地路径说明
+
+- 正式项目目录仍为`/mnt/isaac-linux/robotarm_magnetic_lab`；本轮只整理内部目录职责、路径
+  解耦、缓存和临时worktree，没有移动或重命名项目根目录，以保持既有资产和启动入口兼容。
+- 当前分支为`chore/workspace-cleanup`；`/tmp/robotarm-task008-retry`仅作为受保护的历史脏
+  worktree保留，不是正式运行目录。
