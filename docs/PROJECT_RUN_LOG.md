@@ -875,3 +875,10 @@
   1.0 s，覆盖率由5.271%增至10.934%，结果保存于`/tmp/workspace-cleanup-stomach-smoke/`。
 - 当前TASK-009 10 Hz参数化控制器仍只有平面任务；胃部人工移动检查使用保留的TASK-008
   胃部宏动作入口，自动组合运动检查使用`stomach_motion/test_04_composite_motion.py`。
+
+## 2026-08-25 — 项目代码查询索引
+
+- 新增`docs/PROJECT_CODE_INDEX.md`，按正式TASK-009控制器、TASK-008胃部宏动作、基础场景、
+  开环磁场、相机/覆盖率、接触物理、训练数据、测试和交接文档分类列出代码位置。
+- 明确调用链为“脚本→Task注册→env cfg→ActionTerm→纯控制器→PhysX”，并标注TASK-009
+  当前仅有平面任务，避免后续把1秒胃部宏动作误认为10 Hz Actor接口。

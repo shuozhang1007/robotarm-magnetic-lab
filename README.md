@@ -9,6 +9,8 @@ three-axis magnetic ball assembly, and the external capsule magnet.
   [`docs/POST_HANDOVER_WORK_SUMMARY.md`](docs/POST_HANDOVER_WORK_SUMMARY.md)
 - Concise per-conversation execution log:
   [`docs/PROJECT_RUN_LOG.md`](docs/PROJECT_RUN_LOG.md)
+- Code and directory lookup index:
+  [`docs/PROJECT_CODE_INDEX.md`](docs/PROJECT_CODE_INDEX.md)
 
 ## Current controller baseline
 
